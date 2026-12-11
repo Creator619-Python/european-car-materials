@@ -2,7 +2,8 @@
 
 An open explorer of the material make-up of an average European passenger car
 (EU27+4), 1980–2030: steel grades, aluminium types, magnesium, copper, magnets,
-electronics, catalytic converter, traction battery and the elements inside them.
+electronics, catalytic converter, traction battery and the elements inside them,
+plus a first carbon footprint estimate (LCA step 1) for producing those materials.
 
 Six drivetrains (petrol, diesel, BEV, HEV, PHEV, others) and 13 sizes
 (standard car, A–F and crossovers JA–JF).
@@ -35,10 +36,15 @@ See [notes/DATA_NOTES.md](notes/DATA_NOTES.md). Most important:
   larger than the source's own battery file implies, so HEV/PHEV totals are
   probably overstated.
 
+## Carbon footprint
+
+Cradle-to-gate footprint of the materials only, with low (recycled route) and high (primary material) emission factors. Factor sources and assumptions are listed on the page and in notes/DATA_NOTES.md. Emission factors come from published sources cited there; three factors are the author's assumptions and are marked.
+
 ## Files
 
 - `index.html` – the explorer (works offline with `data.json` beside it)
 - `data.json` – summarised data used by the page
+- `footprint.json` – material carbon footprint (low and high estimates) per drivetrain, size and year
 - `scripts/` – Python scripts that build the summaries and check every value
   against the raw files
 
