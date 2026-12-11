@@ -75,3 +75,36 @@ FutuRaM Code List (https://doi.org/10.5281/zenodo.15681409) before publishing.
 16. **Size labels** A–F follow the paper's Table 2 (A mini, B small, C compact, D mid-size, E executive,
     F luxury); JA–JF are the matching crossovers. The code-to-letter mapping is inferred from the order
     of masses, which matches the paper's Fig. 12.
+
+## Carbon footprint of the materials (LCA step 1)
+
+`footprint.json` (built by `scripts/make_footprint.py`, checked by `scripts/check_footprint.py`)
+gives a cradle-to-gate greenhouse gas estimate for producing the materials in each car:
+kg of material x kg CO2e per kg. Each material has a **low** factor (recycled or
+low-carbon route) and a **high** factor (all-new, primary material). Real cars sit in between.
+
+Not included: making parts from the materials (except aluminium rolling and extrusion),
+assembly, transport, driving, end of life.
+
+| Material | Low | High | Source |
+|---|---|---|---|
+| Steel grades (crude steel) | 0.69 | 2.34 | worldsteel Sustainability Indicators 2025 (scrap-EAF vs BF-BOF) |
+| Cast iron | 1.6 | 3.0 | Zhu, Keoleian & Cooper 2022 (US ductile iron) |
+| Cast aluminium | 0.41 | 10.1 | European Aluminium EPR 2024 (refined recycled ingot vs primary used in Europe) |
+| Sheet aluminium | 0.67 | 10.51 | as above + rolling 0.41 |
+| Extruded aluminium | 0.64 | 10.48 | as above + extrusion 0.38 |
+| Forged aluminium | 0.67 | 10.51 | forging assumed equal to rolling |
+| Magnesium | 4.94 | 28 | recycled AM50A vs Pidgeon average (Processes 14(1):44, MDPI) |
+| Copper | 3.965 | 3.965 | ICA Copper Environmental Profile 2023 (global cathode) |
+| NdFeB magnets | 3.25 | 19 | Sprecher et al. 2014 |
+| Embedded electronics | 5 | 15 | **assumption** |
+| Power electronics | 10 | 30 | **assumption** |
+| Traction battery | 8.5 | 18 | IVL 2019 (61-106 kg CO2e/kWh) x 0.14-0.17 kWh/kg from the dataset's battery file |
+| Rest (plastics, glass, fluids...) | 1.5 | 3.0 | **assumption** (polypropylene alone is 1.4-2.4) |
+| Catalytic converter | Pt/Pd/Rh 477/497/497 | 36,828/28,094/38,027 | IPA LCA 2022 data; rest of catalyst material 3.0 (assumption) |
+
+Results to keep in mind:
+- The three assumed factors (embedded electronics, power electronics, rest) make up 12-34% of the high estimate and 15-41% of the low estimate in 2024, so they matter. Replacing them with database values is the next improvement.
+- Hybrid (HEV, PHEV) battery footprints are probably too high, because the battery masses look too high.
+- Magnesium dominates the high estimate for F and JF sizes, driven by uncertain magnesium masses.
+- The 8 g or so of platinum-group metals in a petrol car's catalyst add up to about 0.26 t CO2e if newly mined.
