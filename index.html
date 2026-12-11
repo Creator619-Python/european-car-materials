@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>What's inside a European car</title>
-<meta name="claude:search" content="An interactive explorer of the material makeup of European passenger cars from 1980 to 2030, built on the open FutuRaM dataset. Pick a drivetrain, car size and year to see kilograms of steel grades, aluminium alloys, copper, battery, electronics and chemical elements, compare two cars, and follow trends over time. Looks like an engineering bill-of-materials sheet with stacked bars and an area chart.">
+<meta name="claude:search" content="An interactive explorer of the material makeup of European passenger cars from 1980 to 2030, built on the open FutuRaM dataset. Pick a drivetrain, car size and year to see kilograms of steel grades, aluminium alloys, copper, battery, electronics and chemical elements, compare two cars, estimate the carbon footprint of the materials, and follow trends over time. Looks like an engineering bill-of-materials sheet with stacked bars and an area chart.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -15,7 +15,7 @@
 :root[data-theme="dark"]{--bg:#10151b;--panel:#18202a;--ink:#e6ebf1;--muted:#9aa7b6;--line:#2c3744;--accent:#8ea4ff;color-scheme:dark}
 *{box-sizing:border-box}html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:15px/1.55 var(--body);padding:0 16px 48px}
-.wrap{max-width:1080px;margin:0 auto;display:grid;gap:20px}
+.wrap{max-width:1080px;margin:0 auto;display:grid;gap:20px}.wrap>*{min-width:0}
 h1,h2{font-family:var(--display);font-weight:600;letter-spacing:.01em;text-wrap:balance;margin:0}
 .num{font-family:var(--mono);font-variant-numeric:tabular-nums}
 a{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -35,7 +35,7 @@ header p{margin:0;max-width:65ch;color:var(--muted)}
 <header>
   <div class="tag">Bill of materials · European passenger cars (M1, EU27+4) · 1980–2030</div>
   <h1>What's inside a European car</h1>
-  <p>Pick a drivetrain, a car size and a year to see how many kilograms of each material go into one average car. Data: the open <a href="https://doi.org/10.5281/zenodo.19493413">FutuRaM vehicle composition dataset</a> (Empa &amp; Fraunhofer IZM, v2, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Summarised and rounded from the original files by Gokul Krishna T B; not made or endorsed by the dataset authors.</p>
+  <p>Pick a drivetrain, a car size and a year to see how many kilograms of each material go into one average car, and the carbon footprint of producing those materials. Data: the open <a href="https://doi.org/10.5281/zenodo.19493413">FutuRaM vehicle composition dataset</a> (Empa &amp; Fraunhofer IZM, v2, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>). Summarised and rounded from the original files by Gokul Krishna T B; not made or endorsed by the dataset authors.</p>
 </header>
 
 <style>
@@ -114,6 +114,32 @@ td.r,th.r{text-align:right}
 </section>
 
 <style>
+.fpRow{display:grid;grid-template-columns:150px 1fr 150px;gap:12px;align-items:center;margin:6px 0}
+.fpRow .lbl{font:600 17px/1.2 var(--display)}
+.fpRow.cur .lbl{color:var(--accent)}
+.fpTrack{position:relative;height:22px;background:var(--bg);border-radius:3px}
+.fpTrack i{position:absolute;top:3px;bottom:3px;border-radius:2px;background:var(--muted)}
+.fpRow.cur .fpTrack i{background:var(--accent)}
+.fpRow .v{text-align:right;font-size:14px}
+@media (max-width:560px){.fpRow{grid-template-columns:1fr 120px}.fpRow .lbl{grid-column:1/-1}}
+.asm{display:inline-block;font:500 11px/1 var(--mono);padding:3px 6px;border-radius:3px;border:1px solid #c98a1b;color:#a66d0f;margin-left:6px}
+:root[data-theme="dark"] .asm{color:#e5b25d}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .asm{color:#e5b25d}}
+details{margin-top:16px}summary{cursor:pointer;font-weight:600}
+#fpSrc li{margin:6px 0;max-width:90ch;font-size:14px}
+</style>
+<section class="panel" aria-labelledby="fpH" id="fpSec" hidden>
+  <h2 id="fpH" style="font-size:24px;margin-bottom:6px">Carbon footprint of the materials</h2>
+  <p class="hint" style="margin-top:0;max-width:80ch">Greenhouse gases from producing the materials in one car (cradle to gate): material kg × kg CO₂e per kg. <b>Low</b> uses recycled or low-carbon production routes; <b>high</b> uses all-new (primary) material. Real cars sit somewhere in between. Making the parts, assembling the car, driving it and scrapping it are <b>not</b> included.</p>
+  <div class="readout" style="margin-top:12px"><div class="big num" id="fpTot"></div><div class="rng" id="fpSub"></div></div>
+  <p class="warn" id="fpWarn" hidden></p>
+  <h3 style="font:600 18px/1.2 var(--display);margin:16px 0 4px">All drivetrains, same size and year</h3>
+  <div id="fpBars"></div>
+  <div class="tblwrap"><table id="fpTbl"><thead><tr><th>Material</th><th class="r">kg</th><th class="r">kg CO₂e per kg</th><th class="r">kg CO₂e (low–high)</th><th class="r">Share of high</th></tr></thead><tbody></tbody></table></div>
+  <details><summary>Where the emission factors come from</summary><ol id="fpSrc"></ol></details>
+</section>
+
+<style>
 #trend{width:100%;height:auto;display:block;margin-top:10px}
 #trend text{font:12px var(--mono);fill:var(--muted)}
 .legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--muted);margin-top:8px}
@@ -158,9 +184,11 @@ td.r,th.r{text-align:right}
     <li>Electrified cars (BEV, HEV, PHEV) are shown from <b>2000</b>, when they entered the market.</li>
     <li>The <b>battery</b> and the <b>rest</b> (plastics, glass, rubber, fluids) are single blocks with no further breakdown in these files.</li>
     <li>For electrified cars and "Others", material totals are 0.7–1.8% below the component totals in the source. Petrol and diesel match exactly.</li>
-    <li>Car size labels (A–F, JA–JF) are read from the dataset's product codes and still need checking against the FutuRaM code list.</li>
+    <li>Car size labels (A–F, JA–JF) follow Table 2 of the paper. The match between product codes and letters is read from the order of car masses, which agrees with the paper's Fig. 12.</li>
+    <li>"Embedded electronics" is the source's electronics block: actuators (small motors), controllers and headlights, not bare circuit boards.</li>
+    <li>The <b>carbon footprint</b> covers material production only. Three of its factors (embedded electronics, power electronics and the "rest" block) are the author's assumptions, marked in the table. Steel factors are for crude steel, so rolling and coating are left out.</li>
   </ol>
-  <p>This page reshapes the published data (rows summed by material and element); it adds no new values. The data is used under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 licence</a>.</p>
+  <p>The material and element figures reshape the published data (rows summed by material and element). The carbon footprint section adds emission factors from the sources listed in that section. The data is used under the <a href="https://creativecommons.org/licenses/by/4.0/">Creative Commons Attribution 4.0 licence</a>.</p>
   <div class="cite">Roesslein M., Capelli M., Remmen K., Maisel F. &amp; Tippner M. (2026). FutuRaM – Composition – Consolidated Data – Vehicles (v2). Zenodo. https://doi.org/10.5281/zenodo.19493413 · CC BY 4.0<br>Rösslein M. et al. (2026). Material Shifts and Trends: A Comprehensive Dataset of European Car Fleet Composition, 1980–2050. Scientific Data 13:1554. https://doi.org/10.1038/s41597-026-07898-6</div>
   <p class="hint">Explorer built by Gokul Krishna T B as an open-source tool. Funding for the dataset: EU Horizon Europe FutuRaM project (grant 101058522) and Swiss SERI.</p>
 </section>
@@ -199,7 +227,30 @@ function render(){
   $("dtHint").textContent=S.dt==="Diesel"?"Same as petrol in this dataset except the catalytic converter (its mass and its platinum, palladium, rhodium, cerium and lanthanum).":DTNAME[S.dt];
   $("seg").value=S.seg;$("segHint").textContent=SEGINFO[S.seg];
   const r=$("yr");r.min=minYr(S.dt);r.value=S.yr;$("yrOut").textContent=S.yr;
-  save();drawCar();drawCmp();drawTrend();drawEl();
+  save();drawCar();drawCmp();drawFp();drawTrend();drawEl();
+}
+
+let FP=null;
+const fmtT=v=>(v/1000).toFixed(v>=10000?0:1);
+function drawFp(){
+  if(!FP)return;
+  const i=FP.years.indexOf(S.yr),r=FP.fp[S.dt][S.seg];
+  $("fpTot").innerHTML=`${fmtT(r.low[i])}–${fmtT(r.high[i])}<small>t CO₂e</small>`;
+  $("fpSub").textContent=`${DTNAME[S.dt]} · size ${S.seg} · built ${S.yr} · materials only`;
+  const w=[];
+  if(S.dt==="HEV"||S.dt==="PHEV")w.push("The hybrid battery block in the source looks far too heavy, so the battery footprint here is probably too high.");
+  if((r.byHigh.mg||[])[i]>500)w.push("Magnesium is a big share for this size. The source's magnesium values for large cars are uncertain, and primary magnesium has a very high footprint.");
+  $("fpWarn").hidden=!w.length;$("fpWarn").textContent=w.join(" ");
+  const rows=D.drivetrains.filter(d=>!(ELEC.has(d)&&S.yr<2000)).map(d=>({d,lo:FP.fp[d][S.seg].low[i],hi:FP.fp[d][S.seg].high[i]}));
+  const mx=Math.max(...rows.map(x=>x.hi))*1.02;
+  $("fpBars").innerHTML=rows.map(x=>`<div class="fpRow${x.d===S.dt?" cur":""}"><div class="lbl">${x.d}</div><div class="fpTrack" title="${fmtT(x.lo)}–${fmtT(x.hi)} t CO₂e"><i style="left:${x.lo/mx*100}%;width:${Math.max(.6,(x.hi-x.lo)/mx*100)}%"></i></div><div class="v num">${fmtT(x.lo)}–${fmtT(x.hi)} t</div></div>`).join("")+`<p class="hint">Each bar runs from the low to the high estimate, on one scale from 0.</p>`;
+  const mats=carMats(S.dt,S.seg,S.yr).filter(m=>m.kg>0),hiTot=r.high[i];
+  const fac=k=>{const f=FP.factors[k];return f.low===null?"PGM values":f.low===f.high?String(f.low):`${f.low}–${f.high}`};
+  $("fpTbl").tBodies[0].innerHTML=mats.map(m=>({m,lo:(r.byLow[m.key]||[])[i]||0,hi:(r.byHigh[m.key]||[])[i]||0})).sort((a,b)=>b.hi-a.hi).map(x=>`<tr><td><span class="sw" style="background:${COL[x.m.key]}"></span>${x.m.label}${FP.factors[x.m.key].src==="asm"?'<span class="asm">assumption</span>':""}</td><td class="r num">${fmtKg(x.m.kg)}</td><td class="r num">${fac(x.m.key)}</td><td class="r num">${fmtKg(x.lo)}–${fmtKg(x.hi)}</td><td class="r num">${(x.hi/hiTot*100).toFixed(1)}%</td></tr>`).join("")+`<tr style="font-weight:600"><td>Whole car</td><td></td><td></td><td class="r num">${fmtKg(r.low[i])}–${fmtKg(r.high[i])}</td><td></td></tr>`;
+}
+function fillSources(){
+  const used={};Object.entries(FP.factors).forEach(([k,f])=>{(used[f.src]=used[f.src]||[]).push(D.materials.find(m=>m.key===k).label)});
+  $("fpSrc").innerHTML=Object.entries(FP.sources).map(([s,t])=>`<li><b>${(used[s]||[]).join(", ")}</b> — ${t}</li>`).join("")+Object.entries(FP.factors).map(([k,f])=>`<li>${D.materials.find(m=>m.key===k).label}: ${f.note}</li>`).join("");
 }
 
 function drawCar(){
@@ -266,6 +317,7 @@ fetch("data.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
   $("yr").oninput=e=>{S.yr=+e.target.value;render()};
   $("crmOnly").onchange=e=>{S.crm=e.target.checked;drawEl();save()};
   render();
+  fetch("footprint.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(f=>{FP=f;fillSources();$("fpSec").hidden=false;drawFp()}).catch(()=>{});
 }).catch(e=>{const p=$("err");p.hidden=false;p.textContent="The data file (data.json) could not be loaded. Keep data.json in the same folder as this page and open it through a web server, such as GitHub Pages."});
 </script>
 </body>
