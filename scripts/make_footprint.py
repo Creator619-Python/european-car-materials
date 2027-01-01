@@ -27,10 +27,10 @@ YEARS = D["years"]
 
 # kg CO2e per kg of material: (low, high, source id, note)
 F = {
-    "mild":     (0.69, 2.34, "ws", "Crude steel: scrap-EAF route (low) vs blast furnace route (high). Rolling and coating not included."),
-    "hss":      (0.69, 2.34, "ws", "As mild steel."),
-    "ahss":     (0.69, 2.34, "ws", "As mild steel."),
-    "uhss":     (0.69, 2.34, "ws", "As mild steel."),
+    "mild":     (0.76, 2.65, "ws", "Crude steel: scrap-EAF route (low) vs blast furnace route (high). Rolling and coating not included."),
+    "hss":      (0.76, 2.65, "ws", "As mild steel."),
+    "ahss":     (0.76, 2.65, "ws", "As mild steel."),
+    "uhss":     (0.76, 2.65, "ws", "As mild steel."),
     "castiron": (1.6, 3.0, "zhu", "Range for ductile iron castings (US foundries)."),
     "alcast":   (0.41, 10.1, "ea", "Recycled casting-alloy ingot (low) vs primary aluminium used in Europe (high). Casting step not included."),
     "alsheet":  (0.67, 10.51, "ea", "Remelted ingot 0.26 + rolling 0.41 (low); primary 10.1 + rolling 0.41 (high)."),
@@ -49,7 +49,7 @@ PGM = {"Pt": (477, 36828), "Pd": (497, 28094), "Rh": (497, 38027)}  # IPA 2022
 CAT_REST = (3.0, 3.0)  # ASSUMPTION for the non-PGM part of the catalyst material
 
 SOURCES = {
-    "ws": "worldsteel, Sustainability Indicators 2025: CO2 intensity 2.34 t/t (BF-BOF), 0.69 t/t (scrap-EAF), 1.92 t/t global average.",
+    "ws": "worldsteel, Sustainability Indicators 2026 (2025 data): GHG intensity 2.65 t CO2e/t (BF-BOF), 0.76 t CO2e/t (scrap-EAF), 2.17 t CO2e/t global average.",
     "zhu": "Zhu, Keoleian & Cooper (2022), A parametric LCA model for ductile cast iron components, Resour. Conserv. Recycl. 189:106729: 1.6-3.0 kg CO2e/kg.",
     "ea": "European Aluminium, Environmental Profile Report 2024 (v2.0, 2025): primary used in Europe 10.1; rolling 0.41; extrusion 0.38; remelting 0.26; refining 0.41 kg CO2e/kg.",
     "mg": "Pidgeon average 28 kg CO2e/kg and recycled AM50A 4.94 kg CO2e/kg, as reported in Processes 14(1):44 (MDPI).",
