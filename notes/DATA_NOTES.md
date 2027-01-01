@@ -75,6 +75,7 @@ FutuRaM Code List (https://doi.org/10.5281/zenodo.15681409) before publishing.
 16. **Size labels** A–F follow the paper's Table 2 (A mini, B small, C compact, D mid-size, E executive,
     F luxury); JA–JF are the matching crossovers. The code-to-letter mapping is inferred from the order
     of masses, which matches the paper's Fig. 12.
+17. **Cast iron in electric cars looks too high:** a 2025 C-size BEV has about 173 kg, almost the same as the petrol car (177 kg), although it has no engine block. Some cast iron (for example brake discs) is expected. To confirm with the authors. Until then, run BEV results both as published and without cast iron; removing all of it is the largest possible correction (about 0.28-0.52 t CO2e).
 
 ## Carbon footprint of the materials (LCA step 1)
 
@@ -88,7 +89,7 @@ assembly, transport, driving, end of life.
 
 | Material | Low | High | Source |
 |---|---|---|---|
-| Steel grades (crude steel) | 0.69 | 2.34 | worldsteel Sustainability Indicators 2025 (scrap-EAF vs BF-BOF) |
+| Steel grades (crude steel) | 0.76 | 2.65 | worldsteel Sustainability Indicators 2026, 2025 data, all greenhouse gases (scrap-EAF vs BF-BOF) |
 | Cast iron | 1.6 | 3.0 | Zhu, Keoleian & Cooper 2022 (US ductile iron) |
 | Cast aluminium | 0.41 | 10.1 | European Aluminium EPR 2024 (refined recycled ingot vs primary used in Europe) |
 | Sheet aluminium | 0.67 | 10.51 | as above + rolling 0.41 |
@@ -104,7 +105,7 @@ assembly, transport, driving, end of life.
 | Catalytic converter | Pt/Pd/Rh 477/497/497 | 36,828/28,094/38,027 | IPA LCA 2022 data; rest of catalyst material 3.0 (assumption) |
 
 Results to keep in mind:
-- The three assumed factors (embedded electronics, power electronics, rest) make up 12-34% of the high estimate and 15-41% of the low estimate in 2024, so they matter. Replacing them with database values is the next improvement.
+- The three assumed factors (embedded electronics, power electronics, rest) make up 11-33% of the high estimate and 15-40% of the low estimate in 2024, so they matter. Replacing them with database values is the next improvement.
 - Hybrid (HEV, PHEV) battery footprints are probably too high, because the battery masses look too high.
 - Magnesium dominates the high estimate for F and JF sizes, driven by uncertain magnesium masses.
 - The 8 g or so of platinum-group metals in a petrol car's catalyst add up to about 0.26 t CO2e if newly mined.
