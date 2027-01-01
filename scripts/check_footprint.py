@@ -10,10 +10,10 @@ SRC, SITE = Path(sys.argv[1]), Path(sys.argv[2])
 FP = json.loads((SITE / "footprint.json").read_text())
 YEARS = [1990, 2000, 2015, 2024, 2030]
 
-LOW = {"mild": .69, "hss": .69, "ahss": .69, "uhss": .69, "castiron": 1.6, "alcast": .41,
+LOW = {"mild": .76, "hss": .76, "ahss": .76, "uhss": .76, "castiron": 1.6, "alcast": .41,
        "alsheet": .67, "alext": .64, "alforg": .67, "mg": 4.94, "cu": 3.965, "ndfeb": 3.25,
        "pcb": 5, "pe": 10, "batt": 8.5, "rest": 1.5}
-HIGH = {"mild": 2.34, "hss": 2.34, "ahss": 2.34, "uhss": 2.34, "castiron": 3.0, "alcast": 10.1,
+HIGH = {"mild": 2.65, "hss": 2.65, "ahss": 2.65, "uhss": 2.65, "castiron": 3.0, "alcast": 10.1,
         "alsheet": 10.51, "alext": 10.48, "alforg": 10.51, "mg": 28, "cu": 3.965, "ndfeb": 19,
         "pcb": 15, "pe": 30, "batt": 18, "rest": 3.0}
 PG = {"Pt": (477, 36828), "Pd": (497, 28094), "Rh": (497, 38027)}
